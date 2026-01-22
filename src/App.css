@@ -1,0 +1,351 @@
+:root {
+  --primary-green: #2d6a4f;
+  --deep-forest: #1b4332;
+  --light-green: #d8f3dc;
+  --anthracite: #334155;
+  --white: #ffffff;
+}
+
+/* 1. CONFIGURATION DU FOND TOTAL (VERT FONCÉ) */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1b4332 0%, #081c15 100%);
+  background-attachment: fixed;
+  color: #ffffff;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+#root {
+  width: 100%;
+}
+
+/* 2. CONTENEUR PRINCIPAL CENTRÉ */
+.app-container {
+  width: 95%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 50px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 3. EN-TÊTE */
+.main-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.main-header h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  letter-spacing: -1px;
+  color: #ffffff;
+}
+
+.main-header p {
+  font-size: 1.1rem;
+  color: #d8f3dc;
+  opacity: 0.9;
+}
+
+/* 4. ZONE DE CONTRÔLE (RECHERCHE + FILTRES) */
+.controls-section {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 45px;
+}
+
+/* BARRE DE RECHERCHE */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 14px 25px;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  border: none !important;
+  outline: none !important;
+}
+
+.icon-search {
+  color: #2d6a4f;
+}
+
+.search-bar input {
+  flex: 1;
+  border: none !important;
+  outline: none !important;
+  margin-left: 12px;
+  font-size: 1.1rem;
+  color: #334155;
+  background: transparent;
+}
+
+/* GROUPE DE FILTRES */
+.filter-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-group button,
+.filter-group select {
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  font-size: 0.95rem;
+}
+
+.filter-group button:hover,
+.filter-group select:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.filter-group button.active {
+  background: #d8f3dc;
+  color: #1b4332;
+  border-color: #d8f3dc;
+}
+
+/* Styles pour les selects */
+.filter-group select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.filter-group select option {
+  background: #1b4332;
+  color: white;
+}
+
+/* BOUTON PDF */
+.btn-pdf {
+  background: #40916c !important;
+  color: white !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(64, 145, 108, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-pdf:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(64, 145, 108, 0.5);
+  background: #52b788 !important;
+}
+
+/* 5. TABLEAU (BLANC POUR LE CONTRASTE) */
+.table-wrapper {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  margin-bottom: 50px;
+}
+
+.orthese-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* Entêtes du tableau */
+.orthese-table th {
+  background: #f8fafc;
+  padding: 20px;
+  text-align: left;
+  color: #64748b;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 2px solid #d8f3dc;
+}
+
+/* Cellules du tableau */
+.orthese-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.orthese-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Tags des régions */
+.badge-region {
+  display: inline-block;
+  background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Tags des applications */
+.badge-application {
+  display: inline-block;
+  background: #d8f3dc;
+  color: #1b4332;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Nom de l'orthèse */
+.orthese-name {
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.5;
+}
+
+/* Numéro de ligne */
+.orthese-table td:first-child {
+  text-align: center;
+  font-weight: 700;
+  color: #2d6a4f;
+  font-size: 0.9rem;
+}
+
+/* Compteur de résultats */
+.results-count {
+  text-align: center;
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.results-count strong {
+  color: #d8f3dc;
+  font-size: 1.4rem;
+}
+
+/* Message "Aucun résultat" */
+.no-results {
+  background: white;
+  padding: 60px 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.no-results-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  opacity: 0.3;
+}
+
+.no-results h3 {
+  color: #334155;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.no-results p {
+  color: #64748b;
+  font-size: 1rem;
+}
+
+/* Gestion du responsive */
+@media (max-width: 768px) {
+  .orthese-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .main-header h1 {
+    font-size: 2rem;
+  }
+
+  .filter-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .filter-group button,
+  .filter-group select {
+    width: 100%;
+  }
+
+  /* Tableau responsive : mode cartes */
+  .orthese-table thead {
+    display: none;
+  }
+
+  .orthese-table tbody,
+  .orthese-table tr,
+  .orthese-table td {
+    display: block;
+  }
+
+  .orthese-table tr {
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 15px;
+    background: white;
+  }
+
+  .orthese-table td {
+    padding: 10px 0;
+    border: none;
+  }
+
+  .orthese-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #2d6a4f;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+  }
+
+  .orthese-table td:first-child::before {
+    content: "Numéro";
+  }
+}
+
+/* Animation d'apparition */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.table-wrapper {
+  animation: fadeIn 0.5s ease;
+}
